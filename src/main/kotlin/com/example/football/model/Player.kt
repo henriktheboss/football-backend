@@ -1,24 +1,26 @@
 package com.example.football.model
 
-import com.fasterxml.jackson.annotation.JsonBackReference
 import jakarta.persistence.*
 
 @Entity
-@Table(name = "players")
+@Table(name = "player")
 class Player(
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     var id: Long? = null,
 
+    @Column(nullable = false)
     var name: String = "",
 
-    var position: String = "",
-
+    @Column(nullable = false, name = "shirt_number")
     var shirtNumber: Int = 0,
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "team_id")
-    @JsonBackReference
-    var team: Team? = null
-)
+    @Column(nullable = false)
+    var position: String = "",
+
+    @Column(nullable = false)
+    var team: String = ""
+) {
+    constructor() : this(null, "", 0, "", "")
+}
