@@ -6,6 +6,7 @@ import com.example.football.repository.PlayerRepository
 import org.springframework.http.HttpStatus
 import org.springframework.web.bind.annotation.*
 
+@CrossOrigin(origins = ["http://localhost:3000", "http://127.0.0.1:3000"])
 @RestController
 @RequestMapping("/players")
 class PlayerController(
@@ -30,7 +31,6 @@ class PlayerController(
     @ResponseStatus(HttpStatus.CREATED)
     fun createPlayer(@RequestBody request: PlayerRequest): Player {
         val player = Player(
-            id = null,  // ignore any ID sent
             name = request.name,
             shirtNumber = request.shirtNumber,
             position = request.position,
